@@ -31,7 +31,7 @@ git config --global user.name "<name> <surname>"
 git config --global user.email "<name.surname@citadaskola.lv>"
 ```
 
-## SSH
+# SSH
 SSH, kas nozīmē Secure Shell, ir tīkla protokols un dažādu rīku komplekts, kas tiek izmantots, lai nodrošinātu drošu savienojumu un attālinātu pieslēgšanos dažādām sistēmām caur apdraudējumu pilnu tīklu. Līdzīgi, kā HTTP nekādā veidā nekriptē sūtītās paciņas, tā šajā gadījumā, SSH, kā HTTPS - palīdz paciņas kriptēt un otrā galā atšifrēt.
 
 Īsumā, mēs no savas puses serverim aizsūtam publisko atslēgu, un serveris mums atsūta atpakaļ viņa publisko atslēgu. 
@@ -43,15 +43,42 @@ Lai būtu iespēja patstāvīgi sazināties ar Github, publiskā atslēga ir jā
 ## SSH atslēgu ģenerēšana
 #
 1. Pārliecinies, ka ir izveidota `.ssh` mapīte "home" direktorijā.
-```
+```shell
 mkdir -p ~/.ssh
 ```
 
-2. Izveido jaunu SSH atlēgu izpildot komandu, `<name>` vietā ieraksti savu vārdu, piemēram `adrians_a`
-```
+2. Izveido jaunu SSH atlēgu izpildot komandu, `<name>` vietā ieraksti savu vārdu, piemēram `adrians_a`. Kad ģenerē atsēgu, izmanto [drošas paroles principus](https://drossinternets.lv/lv/info/paroles). 
+```shell
 ssh-keygen -t ed25519 -C "your_email@example.com" -f ~/.ssh/<name>
 ```
+Passphrase nebūs jāatkārto katru reizi, ja tā tiek pievienota [ssh-agentam](https://www.ssh.com/academy/ssh/agent)
 
 `ed25519` ir viens no cryptograhpic algoritmiem, kuri lietoti, lai ģenerētu SSH atslēgu pārus. `ed25519` ir viens no visjaunākajiem algoritmiem. Iespējams, ka integrācija ar tām varētu nebūt suportēta visur, taču Git kontekstā to var izmantot. Vēl ir citi varianti, piemēram senāks `rsa` algoritms, kas būs krietni vecāks, un balstās uz bitu apjomu, un kompleksitāt aug tieši ar apjomu. Tas nozīmē, ka nejauši var izveidot arī pavisam nedrošu atslēgu pāri. Vairāk par algoritmiem var palasīties [šeit](https://www.ssh.com/academy/ssh/keygen#choosing-an-algorithm-and-key-size).
 
+3. Pievieno savu privāto SSH atslēgu [SSH Agentam](https://www.ssh.com/academy/ssh/agent)
+```shell
+eval "$(ssh-agent -s)"
+ssh-add ~/.ssh/<name>
+```
+Tas ir paredzēts, lai šo atslēgu varētu pieglabāt sesijā, un passphrase nebūtu jāatkārto vairākkārt. Plusā, tas arī nodrošina nedaudz drošāku atslēgas izmantošanu, jo nav nepārtraukti jāievada viena un tā pati parole atkārtoti, un kāds varētu ļaunprātīgi to nozagt.
+
+4. Nokopē publiskās SSH atslēas saturu. Vari atvērt to ar notepad vai phpstorm, vai izmantot kādu no komandām, kā faila informāciju var ievietot clipboard.
+```shell
+clip < ~/.ssh/<name>
+```
+
+5. Pievieno publisko SSH atslēgu GitHub kontam. Seko instrukcijām [šeit](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account?platform=windows&tool=webui).
+
+6. Pārbaudi vai savienojumu izdodas izveidot
+```shell
+ssh -T git@github.com
+```
+
+# PHPStorm konfigurācija
+
+## Konfigurē PHPStorm ar Git.
+* Atver PHPStorm;
+* Dodies uz iestatījumiem `File > Settings`;
+* Atver "Version Control" un izvēlies sadaļu "Git";
+* Pārliecinies, ka "Path to Git executable" norāda uz pareizo atrašanās vietu, kur atrodas Git programma, parasti atrodama `C:\Program Files\Git\bin\git.exe`
 

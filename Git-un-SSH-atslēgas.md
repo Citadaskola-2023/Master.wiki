@@ -1,6 +1,9 @@
 # Git 
 
-[Git](https://git-scm.com/) ir versiju kontroles sistēma, kas palīdz organizēt un sekot izmaiņām programmēšanas projektos. Tā ļauj izveidot vairākas versijas vienā projektā, tādējādi atvieglojot sadarbību un koordinēšanu starp vairākiem izstrādātājiem.
+Git [vēstures stunda](https://about.gitlab.com/blog/2022/04/07/celebrating-17-years-of-git/#:~:text=The%20origin%20of%20the%20name%20Git&text=Torvalds%20claimed%20to%20have%20named,he%20said%20at%20the%20time.)
+> There’s not much quirky or charming about the world of DevOps, but the theories around the origin of the name Git may be an exception. Torvalds claimed to have named Linux after himself, and he said Git (British slang for “jerk”) was no different. “I’m an egotistical b*stard, and I name all my projects after myself,” he [said at the time](https://git-scm.com/book/en/v2/Getting-Started-A-Short-History-of-Git).
+
+[Git](https://git-scm.com/) ir versiju kontroles sistēma, kas palīdz organizēt un sekot līdzi izmaiņām programmēšanas projektos. Tā ļauj izveidot vairākas versijas vienā projektā, tādējādi atvieglojot sadarbību un koordinēšanu starp vairākiem izstrādātājiem.
 
 Git Programmēšana 2 kursā, pa lielam, nav iekļauts pamatprogrammā, taču lai turpinātu iesākto gaitu, redzēt, ko nozīmē būt programmētājam, apgūt Git kā tādu veicina labu programmētāja praksi, sadarbību un organizāciju, kā arī atvieglo izmaiņu pārvaldīšanu projektos, mājasdarbu pildīšanu, nodošanu, novērtēšanu un analīzi.
 
@@ -28,6 +31,15 @@ git config --global user.name "<name> <surname>"
 git config --global user.email "<name.surname@citadaskola.lv>"
 ```
 
+## SSH
+SSH, kas nozīmē Secure Shell, ir tīkla protokols un dažādu rīku komplekts, kas tiek izmantots, lai nodrošinātu drošu savienojumu un attālinātu pieslēgšanos dažādām sistēmām caur apdraudējumu pilnu tīklu. Līdzīgi, kā HTTP nekādā veidā nekriptē sūtītās paciņas, tā šajā gadījumā, SSH, kā HTTPS - palīdz paciņas kriptēt un otrā galā atšifrēt.
+
+Īsumā, mēs no savas puses serverim aizsūtam publisko atslēgu, un serveris mums atsūta atpakaļ viņa publisko atslēgu. 
+Tad mēs sūtam datu paciņu, kas aizslēgta ar privāto atslēgu. Serveris, izmantojot mūsu publisko atslēgu, var atšifrēt datus un tos interpretēt.
+Līdzīgi notiek arī otrā virzienā - serveris sagatavo datu paciņas un paraksta ar privāto atslēgu, un tad mēs saņemam to atpakaļ, atpakojam ar zināmo servera publisko atslēgu un varam izlasīt saturu.
+
+Lai būtu iespēja patstāvīgi sazināties ar Github, publiskā atslēga ir jāpieglabā Github iestatījumos. In the nutshell, mēs pasakam Githubam, "Reku ir mana publiskā atslēga, kas atbilst manai privātajai atslēgai uz mana datora. Trust me, visi requesti kas nāk ar šo publisko atslēgu - ir legit."
+
 ## SSH atslēgu ģenerēšana
 #
 1. Pārliecinies, ka ir izveidota `.ssh` mapīte "home" direktorijā.
@@ -40,5 +52,6 @@ mkdir -p ~/.ssh
 ssh-keygen -t ed25519 -C "your_email@example.com" -f ~/.ssh/<name>
 ```
 
-ed25519 ir viens no cryptograhpic algoritmiem, kuri lietoti, lai ģenerētu SSH atslēgu pārus
+`ed25519` ir viens no cryptograhpic algoritmiem, kuri lietoti, lai ģenerētu SSH atslēgu pārus. `ed25519` ir viens no visjaunākajiem algoritmiem. Iespējams, ka integrācija ar tām varētu nebūt suportēta visur, taču Git kontekstā to var izmantot. Vēl ir citi varianti, piemēram senāks `rsa` algoritms, kas būs krietni vecāks, un balstās uz bitu apjomu, un kompleksitāt aug tieši ar apjomu. Tas nozīmē, ka nejauši var izveidot arī pavisam nedrošu atslēgu pāri. Vairāk par algoritmiem var palasīties [šeit](https://www.ssh.com/academy/ssh/keygen#choosing-an-algorithm-and-key-size).
+
 

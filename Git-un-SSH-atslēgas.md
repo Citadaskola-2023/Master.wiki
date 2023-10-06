@@ -22,6 +22,11 @@ Kad redzat instrukcijās `<name>`, vai `<surname>` vai `<your.email@citadaskola.
 ## GitBash default terminal for PHPStorm
 1. https://medium.com/code-complete/using-git-bash-with-phpstorm-10f8d54a96da
 
+Potenciālie paths:
+```
+C:\Users\Skolnieks\AppData\Local\Programms\Git\bin\bash.exe
+```
+
 ## Git pamatuzstādījumi
 
 Šie uzstādījumi ļaus identificēties pie commit'iem, lai zinātu, kurš ir veicis izmaiņas, kurš ir jāraksta projekta vēsturē kā koda labotājs. Atkal, strādājot vienatnē, varbūt tam nav pārāk liela nozīme, taču nekad nevar zināt, kad Jūsu projekts izaugs lielāks, un pareizi ieraksti vēsturē ir noderīgi.
